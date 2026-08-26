@@ -1,7 +1,10 @@
 package com.homework.service;
 
 import com.homework.dto.*;
-import com.homework.entity.*;
+import com.homework.entity.Class;
+import com.homework.entity.Department;
+import com.homework.entity.Major;
+import com.homework.entity.User;
 import com.homework.exception.BusinessException;
 import com.homework.exception.ResourceNotFoundException;
 import com.homework.repository.*;

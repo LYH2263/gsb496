@@ -25,22 +25,3 @@ public class GradeStatisticsDTO {
     private Map<String, Integer> gradeLevelDistribution;
     private List<DimensionStatisticsDTO> dimensionStatistics;
 }
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-class ScoreDistributionDTO {
-    private String range;
-    private Integer count;
-}
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-class DimensionStatisticsDTO {
-    private Long dimensionId;
-    private String dimensionName;
-    private BigDecimal averageScore;
-    private BigDecimal highestScore;
-    private BigDecimal lowestScore;
-}

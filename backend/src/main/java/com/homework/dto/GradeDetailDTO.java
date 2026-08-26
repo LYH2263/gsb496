@@ -29,15 +29,3 @@ public class GradeDetailDTO {
     private LocalDateTime gradedTime;
     private LocalDateTime updateTime;
 }
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-class DimensionGradeDetailDTO {
-    private Long dimensionId;
-    private String dimensionName;
-    private BigDecimal score;
-    private BigDecimal maxScore;
-    private BigDecimal weight;
-    private String comment;
-}

@@ -4,6 +4,7 @@ import com.homework.config.OperationLogAnnotation;
 import com.homework.dto.*;
 import com.homework.entity.User;
 import com.homework.repository.UserRepository;
+import com.homework.service.OperationLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -102,7 +103,7 @@ public class OperationLogController {
                         log.getOperationType(),
                         log.getOperationModule(),
                         escapeCsv(log.getOperationDesc()),
-                        escapeCsv(log.getUserName() != null ? log.getUserName() : log.getUsername()),
+                        escapeCsv(log.getDisplayName() != null ? log.getDisplayName() : log.getUsername()),
                         log.getCreateTime() != null ? log.getCreateTime().format(formatter) : "",
                         log.getIsAbnormal() ? "是" : "否",
                         log.getAbnormalType() != null ? log.getAbnormalType() : "",

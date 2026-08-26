@@ -16,6 +16,9 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME:root}
     password: ${SPRING_DATASOURCE_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 120000
+      initialization-fail-timeout: 300000
 
   jpa:
     hibernate:

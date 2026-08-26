@@ -11,7 +11,7 @@ public class OperationLogDTO {
     private String operationDesc;
     private Long userId;
     private String username;
-    private String userName;
+    private String displayName;
     private Long targetId;
     private String targetType;
     private String targetName;

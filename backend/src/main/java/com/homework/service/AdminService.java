@@ -1,7 +1,11 @@
 package com.homework.service;
 
 import com.homework.dto.*;
-import com.homework.entity.*;
+import com.homework.entity.Assignment;
+import com.homework.entity.Class;
+import com.homework.entity.Grade;
+import com.homework.entity.Submission;
+import com.homework.entity.User;
 import com.homework.exception.ResourceNotFoundException;
 import com.homework.repository.*;
 import lombok.extern.slf4j.Slf4j;
@@ -152,7 +156,10 @@ public class AdminService {
                 submission.getFileOriginalName(),
                 submission.getFileSize(),
                 submission.getFileExt(),
-                submission.getSubmitTime().format(DATE_FORMATTER)
+                submission.getSubmitTime().format(DATE_FORMATTER),
+                submission.getStudentId(),
+                submission.getConvertedPdfName(),
+                submission.getConvertStatus()
         );
     }
 

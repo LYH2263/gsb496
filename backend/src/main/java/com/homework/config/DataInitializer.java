@@ -1,6 +1,10 @@
 package com.homework.config;
 
-import com.homework.entity.*;
+import com.homework.entity.Assignment;
+import com.homework.entity.Class;
+import com.homework.entity.Department;
+import com.homework.entity.Major;
+import com.homework.entity.User;
 import com.homework.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;

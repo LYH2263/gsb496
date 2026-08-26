@@ -17,6 +17,11 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
     @Query("SELECT COUNT(s) FROM Submission s WHERE s.studentId = :studentId AND s.assignmentId = :assignmentId")
     Integer countByStudentIdAndAssignmentId(Long studentId, Long assignmentId);
 
+    @Query("SELECT COUNT(s) FROM Submission s WHERE s.studentId = :studentId")
+    Long countByStudentId(@Param("studentId") Long studentId);
+
+    List<Submission> findByAssignmentId(Long assignmentId);
+
     Optional<Submission> findFirstByStudentIdAndAssignmentIdOrderBySubmitTimeDesc(Long studentId, Long assignmentId);
 
     default Optional<Submission> findLatestByStudentIdAndAssignmentId(Long studentId, Long assignmentId) {

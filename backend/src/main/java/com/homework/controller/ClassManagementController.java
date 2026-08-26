@@ -1,7 +1,9 @@
 package com.homework.controller;
 
 import com.homework.dto.*;
-import com.homework.entity.*;
+import com.homework.entity.Class;
+import com.homework.entity.Department;
+import com.homework.entity.Major;
 import com.homework.service.ClassManagementService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

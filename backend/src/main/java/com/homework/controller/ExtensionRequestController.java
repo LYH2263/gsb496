@@ -13,8 +13,6 @@ import com.homework.repository.AssignmentRepository;
 import com.homework.repository.UserRepository;
 import com.homework.service.ExtensionRequestService;
 import com.homework.service.NotificationService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +26,6 @@ import java.util.Optional;
 @Slf4j
 @RestController
 @RequestMapping("/api/extension")
-@Tag(name = "延期申请管理", description = "作业延期申请相关接口")
 public class ExtensionRequestController {
 
     @Autowired
@@ -47,7 +44,6 @@ public class ExtensionRequestController {
     private com.homework.repository.ExtensionRequestRepository extensionRequestRepository;
 
     @PostMapping("/request")
-    @Operation(summary = "提交延期申请")
     public ApiResponse<ExtensionRequest> createRequest(
             Authentication authentication,
             @Valid @RequestBody ExtensionRequestCreateDTO dto) {
@@ -57,7 +53,6 @@ public class ExtensionRequestController {
     }
 
     @PostMapping("/approve/{id}")
-    @Operation(summary = "审批延期申请")
     public ApiResponse<ExtensionRequest> approveRequest(
             Authentication authentication,
             @PathVariable Long id,
@@ -69,7 +64,6 @@ public class ExtensionRequestController {
     }
 
     @PostMapping("/batch-approve")
-    @Operation(summary = "批量审批延期申请")
     public ApiResponse<Void> batchApprove(
             Authentication authentication,
             @Valid @RequestBody BatchApproveDTO dto) {
@@ -113,7 +107,6 @@ public class ExtensionRequestController {
     }
 
     @GetMapping("/my-requests")
-    @Operation(summary = "获取我的延期申请列表")
     public ApiResponse<List<ExtensionRequestDetailDTO>> getMyRequests(Authentication authentication) {
         String username = authentication.getName();
         List<ExtensionRequestDetailDTO> requests = extensionRequestService.getMyRequests(username);
@@ -121,14 +114,12 @@ public class ExtensionRequestController {
     }
 
     @GetMapping("/all")
-    @Operation(summary = "获取所有延期申请列表")
     public ApiResponse<List<ExtensionRequestDetailDTO>> getAllRequests() {
         List<ExtensionRequestDetailDTO> requests = extensionRequestService.getAllRequests();
         return ApiResponse.success(requests);
     }
 
     @GetMapping("/status/{status}")
-    @Operation(summary = "按状态获取延期申请列表")
     public ApiResponse<List<ExtensionRequestDetailDTO>> getRequestsByStatus(@PathVariable String status) {
         ExtensionRequest.RequestStatus requestStatus = ExtensionRequest.RequestStatus.valueOf(status.toUpperCase());
         List<ExtensionRequestDetailDTO> requests = extensionRequestService.getRequestsByStatus(requestStatus);
@@ -136,14 +127,12 @@ public class ExtensionRequestController {
     }
 
     @GetMapping("/assignment/{assignmentId}")
-    @Operation(summary = "获取指定作业的延期申请列表")
     public ApiResponse<List<ExtensionRequestDetailDTO>> getRequestsByAssignment(@PathVariable Long assignmentId) {
         List<ExtensionRequestDetailDTO> requests = extensionRequestService.getRequestsByAssignment(assignmentId);
         return ApiResponse.success(requests);
     }
 
     @GetMapping("/deadline/{studentId}/{assignmentId}")
-    @Operation(summary = "获取学生的作业截止时间")
     public ApiResponse<LocalDateTime> getStudentDeadline(
             @PathVariable Long studentId,
             @PathVariable Long assignmentId) {

@@ -7,6 +7,7 @@ import java.util.List;
 @Data
 public class ClassDetailDTO {
     private Class classInfo;
+    private String className;
     private String departmentName;
     private String majorName;
     private List<StudentDTO> students;

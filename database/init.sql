@@ -73,6 +73,8 @@ CREATE TABLE IF NOT EXISTS `submission` (
   `file_storage_name` VARCHAR(255),
   `file_size` BIGINT,
   `file_ext` VARCHAR(20),
+  `converted_pdf_name` VARCHAR(255),
+  `convert_status` VARCHAR(50),
   `submit_time` DATETIME,
   PRIMARY KEY (`id`),
   INDEX `idx_student_assignment` (`student_id`, `assignment_id`),
@@ -143,10 +145,6 @@ CREATE TABLE IF NOT EXISTS `grade_history` (
   PRIMARY KEY (`id`),
   INDEX `idx_grade` (`grade_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- Update submission table for preview conversion
-ALTER TABLE `submission` ADD COLUMN IF NOT EXISTS `converted_pdf_name` VARCHAR(255);
-ALTER TABLE `submission` ADD COLUMN IF NOT EXISTS `convert_status` VARCHAR(50);
 
 -- Create preview history table
 CREATE TABLE IF NOT EXISTS `preview_history` (

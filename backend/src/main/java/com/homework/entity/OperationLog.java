@@ -28,7 +28,7 @@ public class OperationLog {
     private String username;
 
     @Column(name = "user_name", length = 50)
-    private String userName;
+    private String displayName;
 
     @Column(name = "target_id")
     private Long targetId;

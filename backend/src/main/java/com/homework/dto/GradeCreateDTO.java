@@ -19,12 +19,3 @@ public class GradeCreateDTO {
     private String overallComment;
     private List<DimensionGradeDTO> dimensionGrades;
 }
-
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-class DimensionGradeDTO {
-    private Long dimensionId;
-    private BigDecimal score;
-    private String comment;
-}

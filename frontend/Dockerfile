@@ -1,7 +1,9 @@
+# syntax=docker/dockerfile:1.4
 FROM node:18 AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 

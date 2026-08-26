@@ -37,7 +37,7 @@ public class AuthService {
             throw new UserNotFoundException("用户名或密码错误");
         }
 
-        String token = jwtUtil.generateToken(user.getUsername(), user.getRole());
+        String token = jwtUtil.generateToken(user.getUsername(), user.getRole(), user.getId());
         log.info("User {} logged in successfully with role {}", user.getUsername(), user.getRole());
 
         return new LoginResponse(token, user.getRole(), user.getUsername(), user.getName());

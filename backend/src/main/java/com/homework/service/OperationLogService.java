@@ -86,7 +86,7 @@ public class OperationLogService {
             if (user != null) {
                 log.setUserId(user.getId());
                 log.setUsername(user.getUsername());
-                log.setUserName(user.getName());
+                log.setDisplayName(user.getName());
             }
         } catch (Exception e) {
             // 未登录用户，不设置用户信息
@@ -222,7 +222,7 @@ public class OperationLogService {
         dto.setOperationDesc(log.getOperationDesc());
         dto.setUserId(log.getUserId());
         dto.setUsername(log.getUsername());
-        dto.setUserName(log.getUserName());
+        dto.setDisplayName(log.getDisplayName());
         dto.setTargetId(log.getTargetId());
         dto.setTargetType(log.getTargetType());
         dto.setTargetName(log.getTargetName());
